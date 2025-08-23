@@ -13,9 +13,9 @@ contents: read
 
 
 jobs:
-build_test_scan:
-runs-on: ubuntu-latest
-steps:
+  build_test_scan:
+  runs-on: ubuntu-latest
+  steps:
   - uses: actions/checkout@v4
   - uses: actions/setup-python@v5
   with: { python-version: '3.12' }
@@ -48,10 +48,10 @@ steps:
      docker push $ECR_REGISTRY/service-a:${IMAGE_TAG}
 
 
-deploy:
+  deploy:
   needs: build_test_scan
   runs-on: ubuntu-latest
-environment: ${{ github.ref_name == 'main' && 'prod' || 'staging' }}
+  environment: ${{ github.ref_name == 'main' && 'prod' || 'staging' }}
   steps:
   - uses: actions/checkout@v4
   - uses: aws-actions/configure-aws-credentials@v4
