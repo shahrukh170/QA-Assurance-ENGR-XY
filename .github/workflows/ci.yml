@@ -13,6 +13,3 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -r requirements.txt
       - run: pytest test_sample.py -q
-      - run: pip install ruff black mypy pytest coverage pip-audit trivy snyk-cli
-      - name: Lint & Typecheck
-      
