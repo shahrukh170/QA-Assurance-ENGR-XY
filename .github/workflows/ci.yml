@@ -23,8 +23,8 @@ jobs:
       - run: pip install ruff black mypy pytest coverage pip-audit trivy snyk-cli
       - name: Lint & Typecheck
       - run: ruff check app/
-      -run: black check app/
-      -run: mypy app/
+      - run: black check app/
+      - run: mypy app/
       - name: Unit tests
       - run: pytest -q --maxfail=1 --disable-warnings --cov=app --cov-report=xml
       - name: Dependency audit
