@@ -10,10 +10,8 @@ branches: [ main, develop ]
 permissions:
 id-token: write # for OIDC
 contents: read
-
-
 jobs:
-  build-test-scan:
+  build-test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
