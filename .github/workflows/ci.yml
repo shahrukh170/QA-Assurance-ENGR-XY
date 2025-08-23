@@ -1,20 +1,12 @@
 name: CI
 on:
-push:
-branches: [ main, develop ]
-paths: [ 'app/*', 'infra/', '.github/*' ]
-pull_request:
-branches: [ main, develop ]
-
-name: CI
-on:
   pull_request:
   push:
-    branches: [ main,develop ]
+    branches: [ main, 'release/*' ]
+  permissions:
+  id-token: write # for OIDC
+  contents: read
 
-permissions:
-id-token: write # for OIDC
-contents: read
 jobs:
   build-test:
     runs-on: ubuntu-latest
@@ -24,7 +16,6 @@ jobs:
         with: { python-version: '3.12' }
       - run: pip install -r requirements.txt
       - run: pytest test_sample.py -q
-      - name: Install tooling
       - run: pip install ruff black mypy pytest coverage pip-audit trivy snyk-cli
       - name: Lint & Typecheck
       
