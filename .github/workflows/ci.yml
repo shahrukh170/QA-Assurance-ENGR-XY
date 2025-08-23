@@ -13,7 +13,7 @@ contents: read
 
 
 jobs:
-  build_test_scan:
+  build-test-scan:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
