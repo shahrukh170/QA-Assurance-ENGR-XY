@@ -4,9 +4,7 @@ on:
   push:
     branches: [ main, 'release/*' ]
   permissions:
-  id-token: write # for OIDC
-  contents: read
-
+  
 jobs:
   build-test:
     runs-on: ubuntu-latest
