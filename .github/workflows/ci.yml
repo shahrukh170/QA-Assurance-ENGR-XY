@@ -6,6 +6,11 @@ paths: [ 'app/*', 'infra/', '.github/*' ]
 pull_request:
 branches: [ main, develop ]
 
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [ main,develop ]
 
 permissions:
 id-token: write # for OIDC
